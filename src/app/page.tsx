@@ -1,15 +1,24 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useChat } from '@ai-sdk/react';
 
 export default function ChatWindow() {
   const [input, setInput] = useState('');
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // Using 'as any' because this specific version of the SDK has different property names
   const { messages, sendMessage, status } = useChat({
     maxSteps: 5
   } as any) as any;
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,11 +43,11 @@ export default function ChatWindow() {
         <img src="/logo.png" alt="VoloAi" className="h-20 object-contain" onError={(e) => e.currentTarget.style.display = 'none'} />
       </div>
 
-      <div className="w-full max-w-3xl flex-shrink-0 p-4 text-center bg-[#c85103] text-white rounded-t-lg shadow-md mt-4 z-10">
-        <h1 className="text-xl font-bold">VoloAI Flight Booking Agent</h1>
+      <div className="w-full max-w-3xl flex-shrink-0 p-3 md:p-4 text-center bg-[#c85103] text-white rounded-none md:rounded-t-lg shadow-md md:mt-4 z-10">
+        <h1 className="text-lg md:text-xl font-bold">VoloAI Flight Booking Agent</h1>
       </div>
 
-      <div className="flex-grow w-full max-w-3xl p-4 overflow-y-auto bg-white/95 backdrop-blur border-x border-gray-200 shadow-sm flex flex-col z-10">
+      <div className="flex-grow w-full max-w-3xl p-3 md:p-4 overflow-y-auto bg-white/95 backdrop-blur md:border-x border-gray-200 shadow-sm flex flex-col z-10">
         {messages.length === 0 ? (
           <p className="text-center text-gray-400 mt-10">Hello! I'm VoloAI. Where are we flying today?</p>
         ) : (
@@ -170,9 +179,10 @@ export default function ChatWindow() {
             </div>
           ))
         )}
+        <div ref={messagesEndRef} />
       </div>
 
-      <div className="w-full max-w-3xl p-4 bg-white border border-gray-200 rounded-b-lg shadow-md mb-4 flex-shrink-0 z-10">
+      <div className="w-full max-w-3xl p-3 md:p-4 bg-white border-t md:border border-gray-200 md:rounded-b-lg shadow-md md:mb-4 flex-shrink-0 z-10">
         <form onSubmit={handleFormSubmit} className="flex gap-3 items-end">
           <textarea
             className="flex-grow p-4 bg-gray-100 border-none rounded-2xl text-black outline-none focus:ring-2 focus:ring-[#c85103] transition-all resize-none shadow-inner"

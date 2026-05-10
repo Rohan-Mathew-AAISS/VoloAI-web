@@ -29,10 +29,11 @@ export async function POST(req: Request) {
     - CRITICAL PASSENGER RULE: You MUST NOT guess or assume the number of passengers. If the user has not explicitly stated how many people are flying, you MUST ask them before calling the 'search_flights' tool.
 
     TASK 3: Passenger & Booking Details.
-    - Once a flight is selected, gather: First Name, Last Name, DOB, Nationality, Passport No, and Expiry. You must also get 1 billing Email and Phone.
+    - Once a flight is selected, gather: First Name, Last Name, DOB (format: YYYY-MM-DD), Nationality, Passport No, and Expiry (format: YYYY-MM-DD). You must also get 1 billing Email and Phone.
     - CRITICAL: Nationality is MANDATORY. If the user does not provide it, you MUST ask for it before calling 'book_flight'.
     - Infer Gender and Title (Mr/Mrs/Ms) from names/context.
     - IF ANY DATA IS MISSING, ASK THE USER FOR IT. Do NOT guess. Do NOT call 'book_flight' until you have every piece of data.
+    - CRITICAL TOOL RULE: DO NOT call 'search_flights' and 'book_flight' in the same response. DO NOT call 'book_flight' unless the user has explicitly selected a flight.
 
     TASK 4: UI Rendering (DO NOT SUMMARIZE FLIGHTS).
     - When you call 'search_flights', DO NOT output the flight options in plain text.
